@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Han's Tattoo Color — Los Angeles</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink:    #ff2d78;
+      --cyan:    #00f0ff;
+      --lime:    #c8ff00;
+      --bg:      #080808;
+      --bg2:     #101010;
+      --bg3:     #161616;
+      --border:  #1e1e1e;
+      --muted:   #666;
+      --white:   #f5f5f5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--pink); }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(8,8,8,0.97);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .nav-logo .accent { color: var(--pink); }
+    .nav-logo .sub {
+      font-size: 0.55rem;
+      letter-spacing: 0.5em;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+      font-weight: 400;
+      font-family: Arial, sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--pink) !important;
+      color: #000 !important;
+      padding: 0.65rem 1.6rem !important;
+      font-weight: 900 !important;
+      font-family: 'Arial Black', sans-serif !important;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--cyan) !important; }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* dot-grid background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* pink glow bloom */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(255,45,120,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 9rem 3rem 6rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-eyebrow .line {
+      width: 30px;
+      height: 2px;
+      background: var(--pink);
+    }
+    .hero-eyebrow span {
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--pink);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: clamp(4.5rem, 9vw, 9.5rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+    .hero-title .t1 { color: var(--white); display: block; }
+    .hero-title .t2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--white);
+    }
+    .hero-title .t3 {
+      display: block;
+      color: var(--pink);
+      animation: glitch 5s infinite;
+      position: relative;
+    }
+
+    @keyframes glitch {
+      0%,86%,100% { text-shadow: none; transform: none; clip-path: none; }
+      87% {
+        text-shadow: -4px 0 var(--cyan);
+        transform: translateX(3px);
+      }
+      88% {
+        text-shadow: 4px 0 var(--pink);
+        transform: translateX(-3px);
+      }
+      89% { text-shadow: -4px 0 var(--cyan); transform: translateX(2px); }
+      90% { text-shadow: none; transform: none; }
+      91% { text-shadow: 3px 0 var(--cyan); transform: translateX(-2px); }
+      92% { text-shadow: none; transform: none; }
+    }
+
+    .hero-desc {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      max-width: 360px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 900;
+      padding: 1rem 2.2rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Arial Black', sans-serif;
+    }
+    .btn-fill {
+      background: var(--pink);
+      color: #000;
+    }
+    .btn-fill:hover {
+      background: var(--cyan);
+      box-shadow: 0 0 40px rgba(0,240,255,0.4);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-ghost:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.2) brightness(0.75);
+    }
+    /* gradient bleed from left */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 35%);
+      z-index: 1;
+    }
+    /* neon frame inset */
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      top: 40px; left: 40px; right: 0; bottom: 0;
+      border-top: 2px solid var(--pink);
+      border-left: 2px solid var(--pink);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-right .location-tag {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 3;
+      background: var(--pink);
+      color: #000;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.2rem;
+      font-weight: 900;
+    }
+
+    /* ── TICKER ── */
+    .ticker-bar {
+      background: var(--pink);
+      overflow: hidden;
+      padding: 0.55rem 0;
+      position: relative;
+      z-index: 5;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-item {
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #000;
+      padding: 0 2.5rem;
+      white-space: nowrap;
+    }
+    .ticker-dot {
+      color: rgba(0,0,0,0.35);
+      padding: 0;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─────────────────────────────────────────
+       STATS
+    ───────────────────────────────────────── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .stat:last-child { border-right: none; }
+    .stat:hover { background: var(--bg2); }
+    .stat:hover .stat-num { color: var(--pink); }
+    .stat-num {
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION SHARED
+    ───────────────────────────────────────── */
+    .sec { padding: 6rem 3rem; }
+    .sec-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--pink);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .sec-title {
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      text-transform: uppercase;
+      font-weight: 900;
+      line-height: 0.92;
+    }
+
+    /* ─────────────────────────────────────────
+       PORTFOLIO
+    ───────────────────────────────────────── */
+    #portfolio { background: var(--bg); }
+
+    .portfolio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: Arial, sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    /* masonry-ish grid using CSS grid areas */
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 6px;
+    }
+
+    .port-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .port-item:nth-child(1) { grid-column: 1 / 6;  grid-row: 1 / 3; }
+    .port-item:nth-child(2) { grid-column: 6 / 10; grid-row: 1 / 2; }
+    .port-item:nth-child(3) { grid-column: 10/ 13; grid-row: 1 / 2; }
+    .port-item:nth-child(4) { grid-column: 6 / 9;  grid-row: 2 / 3; }
+    .port-item:nth-child(5) { grid-column: 9 / 11; grid-row: 2 / 3; }
+    .port-item:nth-child(6) { grid-column: 11/ 13; grid-row: 2 / 3; }
+
+    .port-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .port-item:hover img { transform: scale(1.07); }
+
+    .port-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem;
+    }
+    .port-item:hover .port-overlay { opacity: 1; }
+
+    .port-cat {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--pink);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+    }
+    .port-name {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    /* neon border on hover */
+    .port-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--pink);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .port-item:hover::after { opacity: 1; }
+
+    /* ─────────────────────────────────────────
+       ABOUT
+    ───────────────────────────────────────── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .about-visual {
+      position: relative;
+      overflow: hidden;
+    }
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8) saturate(1.15);
+    }
+    /* diagonal neon slash */
+    .about-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 0 80px 80px;
+      border-color: transparent transparent var(--pink) transparent;
+    }
+
+    .about-text-wrap {
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .about-quote {
+      font-family: Impact, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--pink);
+      margin: 1.5rem 0;
+      border-left: 4px solid var(--pink);
+      padding-left: 1.25rem;
+    }
+    .about-body {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      font-family: Arial, sans-serif;
+      transition: all 0.3s;
+    }
+    .pill:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    /* ─────────────────────────────────────────
+       SERVICES
+    ───────────────────────────────────────── */
+    #services { background: var(--bg); border-top: 1px solid var(--border); }
+
+    .services-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .serv-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .serv-card {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s;
+    }
+    .serv-card:hover { background: var(--bg3); }
+
+    /* bottom neon bar sweep */
+    .serv-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--pink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .serv-card:hover::before { transform: scaleX(1); }
+
+    .serv-num {
+      font-family: Impact, sans-serif;
+      font-size: 3.5rem;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      transition: color 0.35s;
+    }
+    .serv-card:hover .serv-num { color: var(--pink); }
+
+    .serv-name {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+    .serv-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+    }
+    .serv-price {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--pink);
+      font-weight: 900;
+      border: 1px solid var(--pink);
+      padding: 0.35rem 0.85rem;
+    }
+
+    /* ─────────────────────────────────────────
+       MARQUEE BREAK
+    ───────────────────────────────────────── */
+    .marquee-break {
+      padding: 3.5rem 0;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-word {
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      text-transform: uppercase;
+      padding: 0 2.5rem;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+    .marquee-word.lit {
+      -webkit-text-stroke: 1px var(--pink);
+      color: var(--pink);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─────────────────────────────────────────
+       BOOKING
+    ───────────────────────────────────────── */
+    #booking {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+    }
+
+    .booking-info .sec-title { margin-bottom: 1.5rem; }
+
+    .booking-body {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-items { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .contact-items li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+    }
+    .c-icon {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-style: normal;
+      color: var(--pink);
+      font-size: 0.85rem;
+    }
+
+    /* form */
+    .booking-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: 0.45rem; }
+    .fg label {
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+    }
+    .fg input,
+    .fg select,
+    .fg textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      font-family: Arial, sans-serif;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color: var(--pink);
+    }
+    .fg select option { background: var(--bg); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .fg input::placeholder, .fg textarea::placeholder { color: #333; }
+
+    .form-submit { margin-top: 0.5rem; }
+
+    /* success state */
+    .form-success {
+      display: none;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid var(--cyan);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .form-success p {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-logo { font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+    .footer-logo .accent { color: var(--pink); }
+
+    .footer-center {
+      text-align: center;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--border);
+      font-family: Arial, sans-serif;
+    }
+
+    .social-row { display: flex; gap: 0.75rem; }
+    .soc {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+    .soc:hover { border-color: var(--pink); color: var(--pink); }
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 8rem 1.5rem 5rem; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .stat { border-bottom: 1px solid var(--border); }
+      .port-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .port-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+      .port-item:nth-child(1) { grid-column: span 2; }
+      #about { grid-template-columns: 1fr; }
+      .serv-grid { grid-template-columns: 1fr 1fr; }
+      .booking-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-center { display: none; }
+      .social-row { justify-content: center; }
+      .sec { padding: 4rem 1.5rem; }
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .serv-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .portfolio-head { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+      .services-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <div class="nav-logo">
+      Han's <span class="accent">Tattoo</span> Color
+      <span class="sub">Los Angeles · Est. 2016</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        <span>Los Angeles · Ink That Hits Different</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="t1">Han's</span>
+        <span class="t2">Tattoo</span>
+        <span class="t3">Color</span>
+      </h1>
+      <p class="hero-desc">
+        Born in East LA. Built on street culture and fine art obsession.
+        We don't do cookie-cutter — we do unforgettable. Your skin is the canvas,
+        and we don't waste it.
+      </p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-fill">Book a Session</a>
+        <a href="#portfolio" class="btn btn-ghost">View the Work</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://picsum.photos/seed/la-street-art-neon/900/1100" alt="Han's Tattoo Color Studio">
+      <div class="location-tag">LA, California</div>
+    </div>
+  </section>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Color Realism</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Neo Traditional</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Japanese</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Blackwork</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Watercolor</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Micro Realism</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Illustrative</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Cover-Ups</span><span class="ticker-item ticker-dot">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Color Realism</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Neo Traditional</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Japanese</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Blackwork</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Watercolor</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Micro Realism</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Illustrative</span><span class="ticker-item ticker-dot">✦</span>
+      <span class="ticker-item">Cover-Ups</span><span class="ticker-item ticker-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ── STATS ── -->
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="stat-num">8K+</div>
+      <div class="stat-label">Tattoos Completed</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Artists on Staff</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Years in LA</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </div>
+
+  <!-- ── PORTFOLIO ── -->
+  <section id="portfolio" class="sec">
+    <div class="portfolio-head">
+      <div>
+        <div class="sec-tag">Portfolio</div>
+        <h2 class="sec-title">The Work</h2>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="color">Color</button>
+        <button class="filter-btn" data-filter="bng">Black &amp; Grey</button>
+        <button class="filter-btn" data-filter="japanese">Japanese</button>
+      </div>
+    </div>
+
+    <div class="port-grid">
+      <div class="port-item reveal" data-category="color">
+        <img src="https://picsum.photos/seed/vibrant-body-art/600/700" alt="Color Realism Tattoo">
+        <div class="port-overlay">
+          <div class="port-cat">Color Realism</div>
+          <div class="port-name">Koi Dragon Sleeve</div>
+        </div>
+      </div>
+      <div class="port-item reveal" data-category="japanese">
+        <img src="https://picsum.photos/seed/lotus-wave-japan/500/320" alt="Japanese Tattoo">
+        <div class="port-overlay">
+          <div class="port-cat">Japanese</div>
+          <div class="port-name">Rising Tide</div>
+        </div>
+      </div>
+      <div class="port-item reveal" data-category="bng">
+        <img src="https://picsum.photos/seed/dark-geometric-ink/400/320" alt="Blackwork Tattoo">
+        <div class="port-overlay">
+          <div class="port-cat">Blackwork</div>
+          <div class="port-name">Dark Matter</div>
+        </div>
+      </div>
+      <div class="port-item reveal" data-category="color">
+        <img src="https://picsum.photos/seed/watercolor-bloom/500/320" alt="Watercolor Tattoo">
+        <div class="port-overlay">
+          <div class="port-cat">Watercolor</div>
+          <div class="port-name">Dream Bloom</div>
+        </div>
+      </div>
+      <div class="port-item reveal" data-category="bng">
+        <img src="https://picsum.photos/seed/portrait-monochrome/400/320" alt="Black and Grey Tattoo">
+        <div class="port-overlay">
+          <div class="port-cat">Black &amp; Grey</div>
+          <div class="port-name">Phantom Portrait</div>
+        </div>
+      </div>
+      <div class="port-item reveal" data-category="color">
+        <img src="https://picsum.photos/seed/neon-floral-art/400/320" alt="Neo Traditional Tattoo">
+        <div class="port-overlay">
+          <div class="port-cat">Neo Traditional</div>
+          <div class="port-name">Electric Garden</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="about-visual">
+      <img src="https://picsum.photos/seed/tattoo-studio-urban/800/700" alt="Han's Tattoo Color Studio Interior">
+    </div>
+    <div class="about-text-wrap reveal">
+      <div class="sec-tag">Our Story</div>
+      <h2 class="sec-title">Ink Runs<br>Deep Here</h2>
+      <blockquote class="about-quote">"Your skin.<br>Our obsession."</blockquote>
+      <p class="about-body">
+        Started in a back room in East LA, Han's Tattoo Color grew up on the streets — graffiti walls,
+        lowrider culture, the raw energy of a city that never stops creating. That DNA is in every
+        line we draw.
+      </p>
+      <p class="about-body">
+        We don't play it safe. We collaborate deep with every client, build designs from scratch,
+        and use color like most artists only dream of. Our crew brings a mix of street art instinct
+        and fine art discipline — and the result is work you'll want to show off forever.
+      </p>
+      <div class="about-pills">
+        <span class="pill">Custom Design</span>
+        <span class="pill">Color Specialists</span>
+        <span class="pill">Sterile &amp; Safe</span>
+        <span class="pill">Free Touch-Ups</span>
+        <span class="pill">Walk-Ins Welcome</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE BREAK ── -->
+  <div class="marquee-break" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-word">Bold</span>
+      <span class="marquee-word lit">Color</span>
+      <span class="marquee-word">Art</span>
+      <span class="marquee-word lit">LA</span>
+      <span class="marquee-word">Ink</span>
+      <span class="marquee-word lit">Culture</span>
+      <span class="marquee-word">Skin</span>
+      <span class="marquee-word lit">Canvas</span>
+      <!-- duplicate -->
+      <span class="marquee-word">Bold</span>
+      <span class="marquee-word lit">Color</span>
+      <span class="marquee-word">Art</span>
+      <span class="marquee-word lit">LA</span>
+      <span class="marquee-word">Ink</span>
+      <span class="marquee-word lit">Culture</span>
+      <span class="marquee-word">Skin</span>
+      <span class="marquee-word lit">Canvas</span>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ── -->
+  <section id="services" class="sec">
+    <div class="services-head">
+      <div>
+        <div class="sec-tag">Services</div>
+        <h2 class="sec-title">What We Do</h2>
+      </div>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card reveal">
+        <div class="serv-num">01</div>
+        <div class="serv-name">Color Realism</div>
+        <div class="serv-desc">Photorealistic work with full saturated color. Portraits, wildlife, concept — if you can imagine it, we can ink it with ridiculous detail.</div>
+        <span class="serv-price">From $200 / hr</span>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-num">02</div>
+        <div class="serv-name">Japanese Traditional</div>
+        <div class="serv-desc">Bold outlines, rich color fills, timeless imagery. Dragons, koi, tigers, sakura — the classics rebuilt with a modern edge and street attitude.</div>
+        <span class="serv-price">From $180 / hr</span>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-num">03</div>
+        <div class="serv-name">Neo Traditional</div>
+        <div class="serv-desc">Old school heart with a new school brain. Illustrative and graphic, pushing the limits of composition while honoring what came before.</div>
+        <span class="serv-price">From $175 / hr</span>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-num">04</div>
+        <div class="serv-name">Blackwork &amp; Geometric</div>
+        <div class="serv-desc">Stark, graphic, powerful. From intricate dot-work mandalas to brutal abstract compositions — pure black ink executed with surgical precision.</div>
+        <span class="serv-price">From $160 / hr</span>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-num">05</div>
+        <div class="serv-name">Watercolor</div>
+        <div class="serv-desc">Fluid, painterly, alive. We blend ink like we're actually painting with watercolors — because that's exactly the energy we bring to every piece.</div>
+        <span class="serv-price">From $185 / hr</span>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-num">06</div>
+        <div class="serv-name">Cover-Ups</div>
+        <div class="serv-desc">That old tattoo haunting you? We specialize in transforming regrets into statements. Some of our best work started as someone else's worst work.</div>
+        <span class="serv-price">Consultation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKING ── -->
+  <section id="booking" class="sec">
+    <div class="booking-grid">
+      <div class="booking-info reveal">
+        <div class="sec-tag">Book a Session</div>
+        <h2 class="sec-title">Let's Make<br>Something<br>Permanent</h2>
+        <p class="booking-body">
+          Ready to commit? Drop us your details below and we'll follow up within 24 hours
+          to schedule your consultation. No deposit required to reach out.
+        </p>
+        <ul class="contact-items">
+          <li>
+            <i class="c-icon">&#9679;</i>
+            <span>4821 Sunset Blvd, Los Angeles, CA 90027</span>
+          </li>
+          <li>
+            <i class="c-icon">&#9742;</i>
+            <span>(323) 555-0187</span>
+          </li>
+          <li>
+            <i class="c-icon">&#9201;</i>
+            <span>Tue – Sun: 11am – 8pm &nbsp;·&nbsp; Mon: Closed</span>
+          </li>
+          <li>
+            <i class="c-icon">@</i>
+            <span>@hanstattocolor</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <form class="booking-form reveal" id="bookingForm">
+          <div class="form-row">
+            <div class="fg">
+              <label>First Name</label>
+              <input type="text" name="fname" placeholder="Your name" required>
+            </div>
+            <div class="fg">
+              <label>Last Name</label>
+              <input type="text" name="lname" placeholder="Your last name" required>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="fg">
+            <label>Phone (optional)</label>
+            <input type="tel" name="phone" placeholder="(323) 000-0000">
+          </div>
+          <div class="fg">
+            <label>Tattoo Style</label>
+            <select name="style" required>
+              <option value="" disabled selected>Select a style</option>
+              <option>Color Realism</option>
+              <option>Japanese Traditional</option>
+              <option>Neo Traditional</option>
+              <option>Blackwork / Geometric</option>
+              <option>Watercolor</option>
+              <option>Cover-Up</option>
+              <option>Not Sure — Need Consultation</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Your Vision</label>
+            <textarea name="vision" placeholder="Describe your idea — style, placement, size, references, anything that helps us understand your vision..."></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-fill" id="submitBtn">Send Inquiry &rarr;</button>
+          </div>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <p>&#10003; &nbsp; Inquiry received. We'll be in touch within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-logo">Han's <span class="accent">Tattoo</span> Color</div>
+    <div class="footer-center">© 2026 Han's Tattoo Color · Los Angeles · Born Bold</div>
+    <div class="social-row">
+      <a href="#" class="soc" aria-label="Instagram">IG</a>
+      <a href="#" class="soc" aria-label="TikTok">TT</a>
+      <a href="#" class="soc" aria-label="YouTube">YT</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── NAV scroll ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── Portfolio filter ── */
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.port-item').forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.style.opacity    = match ? '1' : '0.2';
+          item.style.transform  = match ? 'scale(1)' : 'scale(0.97)';
+          item.style.transition = 'opacity 0.4s, transform 0.4s';
+          item.style.pointerEvents = match ? 'auto' : 'none';
+        });
+      });
+    });
+
+    /* ── Scroll reveal ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4 * 0.08) + 's';
+      observer.observe(el);
+    });
+
+    /* ── Booking form ── */
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('bookingForm').style.display  = 'none';
+      document.getElementById('formSuccess').style.display  = 'block';
+    });
+  </script>
+</body>
+</html>
